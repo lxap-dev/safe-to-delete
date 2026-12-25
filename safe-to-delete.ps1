@@ -172,8 +172,12 @@ if ($MyInvocation.InvocationName -ne '.') {
                 $size = $(if ($row.Incomplete) { 'at least ' }) + ('{0:n1} GB  ' -f ($row.Bytes / 1GB))
                 Show-Entry $row $size
             }
-            if ($rows | Where-Object Incomplete) { Write-Host "`n  'at least' means some files could not be read. Run as administrator for full sizes." -ForegroundColor DarkGray }
-            Write-Host "`nsafe-to-delete 0.1.0 deleted nothing.`n" -ForegroundColor DarkGray
+            if ($rows | Where-Object Incomplete) {
+                $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+                $hint = $(if ($isAdmin) { 'Windows protects them even from administrators.' } else { 'Run as administrator for full sizes.' })
+                Write-Host "`n  'at least' means some files could not be read. $hint" -ForegroundColor DarkGray
+            }
+            Write-Host "`nsafe-to-delete 0.1.1 deleted nothing.`n" -ForegroundColor DarkGray
         }
     }
 }

@@ -11,14 +11,14 @@ Disk tools show you *what* is big. Cleaners delete it for you. `safe-to-delete` 
 Needs Windows 10 or 11. Paste this into PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/lxap-dev/safe-to-delete/main/safe-to-delete.ps1 -OutFile safe-to-delete.ps1
-powershell -ExecutionPolicy Bypass -File .\safe-to-delete.ps1
+irm https://raw.githubusercontent.com/lxap-dev/safe-to-delete/main/safe-to-delete.ps1 -OutFile "$env:TEMP\safe-to-delete.ps1"
+powershell -ExecutionPolicy Bypass -File "$env:TEMP\safe-to-delete.ps1"
 ```
 
 Ask about one path:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\safe-to-delete.ps1 C:\Windows\Installer
+powershell -ExecutionPolicy Bypass -File "$env:TEMP\safe-to-delete.ps1" C:\Windows\Installer
 ```
 
 | Option | What it does |
