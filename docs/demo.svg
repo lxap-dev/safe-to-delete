@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 743" role="img" aria-label="Terminal output of .\safe-to-delete.ps1"><rect width="900" height="743" rx="10" fill="#0d1117"/><g font-family="Consolas,Menlo,monospace" font-size="14">
+<text x="22" y="34" fill="#e6edf3" xml:space="preserve">&gt; .\safe-to-delete.ps1</text>
+<text x="22" y="72" fill="#c9d1d9" xml:space="preserve">Measuring the usual suspects, this can take a minute...</text>
+<text x="22" y="110" fill="#ff7b72" xml:space="preserve">  NO        23,0 GB  C:\pagefile.sys</text>
+<text x="22" y="129" fill="#c9d1d9" xml:space="preserve">            Virtual memory. Programs can crash without it.</text>
+<text x="22" y="148" fill="#c9d1d9" xml:space="preserve">            How: Leave the size to Windows.</text>
+<text x="22" y="186" fill="#e3b341" xml:space="preserve">  USE TOOL  12,8 GB  C:\hiberfil.sys</text>
+<text x="22" y="205" fill="#c9d1d9" xml:space="preserve">            Stores memory for hibernation and fast startup.</text>
+<text x="22" y="224" fill="#c9d1d9" xml:space="preserve">            How: As administrator: powercfg /h off   (turns off hibernation and fast startup, powercfg</text>
+<text x="22" y="243" fill="#c9d1d9" xml:space="preserve">              /h on brings them back)</text>
+<text x="22" y="281" fill="#ff7b72" xml:space="preserve">  NO        11,2 GB  C:\WINDOWS\WinSxS</text>
+<text x="22" y="300" fill="#c9d1d9" xml:space="preserve">            Windows components, needed for updates and repairs. Explorer shows it too large, because</text>
+<text x="22" y="319" fill="#c9d1d9" xml:space="preserve">              many files are hard links that are counted twice.</text>
+<text x="22" y="338" fill="#c9d1d9" xml:space="preserve">            How: As administrator: DISM /Online /Cleanup-Image /StartComponentCleanup</text>
+<text x="22" y="376" fill="#e3b341" xml:space="preserve">  USE TOOL  5,5 GB  C:\Users\you\AppData\Local\Microsoft\Edge\User Data</text>
+<text x="22" y="395" fill="#c9d1d9" xml:space="preserve">            Your Edge profile with favorites, passwords and extensions, plus the cache.</text>
+<text x="22" y="414" fill="#c9d1d9" xml:space="preserve">            How: In Edge press Ctrl+Shift+Del and choose cached images and files only.</text>
+<text x="22" y="452" fill="#7ee787" xml:space="preserve">  YES       at least 4,5 GB  C:\Users\you\AppData\Local\Temp</text>
+<text x="22" y="471" fill="#c9d1d9" xml:space="preserve">            Temporary files of your programs. Files in use refuse to be deleted, skip those.</text>
+<text x="22" y="490" fill="#c9d1d9" xml:space="preserve">            How: Close your programs or restart first, then delete the contents.</text>
+<text x="22" y="528" fill="#7ee787" xml:space="preserve">  YES       4,2 GB  C:\Users\you\AppData\Local\D3DSCache</text>
+<text x="22" y="547" fill="#c9d1d9" xml:space="preserve">            Compiled DirectX shaders. They are rebuilt when needed.</text>
+<text x="22" y="566" fill="#c9d1d9" xml:space="preserve">            How: Settings &gt; System &gt; Storage &gt; Temporary files &gt; DirectX Shader Cache</text>
+<text x="22" y="604" fill="#7ee787" xml:space="preserve">  YES       3,8 GB  C:\Users\you\AppData\Local\NVIDIA\DXCache</text>
+<text x="22" y="623" fill="#c9d1d9" xml:space="preserve">            Compiled shaders. Games rebuild them, so the first start afterwards may stutter.</text>
+<text x="22" y="642" fill="#c9d1d9" xml:space="preserve">            How: Close games, then delete the contents.</text>
+<text x="22" y="680" fill="#ff7b72" xml:space="preserve">  NO        3,8 GB  C:\WINDOWS\System32\DriverStore</text>
+<text x="22" y="699" fill="#c9d1d9" xml:space="preserve">            Your installed drivers. Deleting by hand can stop hardware from working.</text>
+<text x="22" y="718" fill="#c9d1d9" xml:space="preserve">            How: Settings &gt; System &gt; Storage &gt; Temporary files &gt; Device driver packages, if offered</text></g></svg>
