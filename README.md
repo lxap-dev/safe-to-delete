@@ -1,5 +1,7 @@
 # safe-to-delete
 
+[![preopen: see what this repo runs](https://lxap-dev.github.io/preopen/site/badge.svg)](https://lxap-dev.github.io/preopen/#lxap-dev/safe-to-delete)
+
 **Is it safe to delete `C:\Windows\Installer`? What about `WinSxS`?** This script measures the big mystery folders on your PC and tells you which ones you may delete, why, and how to do it properly.
 
 ![safe-to-delete listing large folders with a verdict](docs/demo.svg)
